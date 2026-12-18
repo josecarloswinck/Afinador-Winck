@@ -22,10 +22,10 @@ jobs:
           npm install
           npx cap add android
           sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" \/>\n    <uses-permission android:name="android.permission.WAKE_LOCK" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
-          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
-          cat << 'EOF' > "$MAIN_ACT"
-          package com.winck.afinadorpro;
-
+          python3 -c '
+          import glob
+          path = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)[0]
+          code = """package com.winck.afinadorpro;
           import android.Manifest;
           import android.content.pm.PackageManager;
           import android.os.Bundle;
@@ -51,8 +51,9 @@ jobs:
                       }
                   });
               }
-          }
-          EOF
+          }"""
+          open(path, "w").write(code)
+          '
           npx cap sync android
       - run: |
           cd android
