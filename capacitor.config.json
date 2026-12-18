@@ -1,0 +1,6 @@
+{
+  "appId": "com.winck.afinadorpro",
+  "appName": "Afinador Winck",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
