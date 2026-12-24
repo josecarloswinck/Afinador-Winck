@@ -2,34 +2,37 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>Afinador Winck</title>
     <meta
       name="description"
-      content="Afinador de violão e cromático de alta precisão 100% offline com mostrador analógico VU e motor de áudio YIN."
+      content="Afinador de violão e cromático de alta precisão 100% offline com mostrador analógico VU de estúdio, medidor de 61 traços e motor YIN."
     />
     <meta property="og:title" content="Afinador Winck" />
     <meta
       property="og:description"
-      content="Afinador de violão e cromático de alta precisão 100% offline com mostrador analógico VU e motor de áudio YIN."
+      content="Afinador de violão e cromático de alta precisão 100% offline com mostrador analógico VU de estúdio, medidor de 61 traços e motor YIN."
     />
     <meta property="og:type" content="website" />
     <style>
       :root {
-        --bg-stage: #0f1115;
-        --bg-chassis: #151820;
-        --bg-panel: #1b1f29;
-        --bg-inset: #101319;
-        --border-hairline: rgba(255, 255, 255, 0.08);
-        --border-strong: rgba(255, 255, 255, 0.14);
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --text-muted: #64748b;
-        --accent-green: #22c55e;
-        --accent-green-soft: rgba(34, 197, 94, 0.16);
-        --accent-red: #ef4444;
-        --accent-amber: #f59e0b;
-        --accent-coral: #fb7185;
+        --bg-outer: #050608;
+        --bg-stage: #07090e;
+        --bg-chassis: #0e1118;
+        --bg-panel: #151922;
+        --bg-inset: #090c12;
+        --border-hairline: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.2);
+        --text-primary: #ffffff;
+        --text-secondary: #cbd5e1;
+        --text-muted: #7c8798;
+        --accent-green: #00ff66;
+        --accent-green-bright: #00ff66;
+        --accent-red: #ff2a2a;
+        --accent-yellow: #ffd000;
         --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       }
@@ -47,7 +50,7 @@
         width: 100%;
         height: 100dvh;
         overflow: hidden;
-        background-color: var(--bg-stage);
+        background-color: var(--bg-outer);
         color: var(--text-primary);
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
@@ -57,10 +60,9 @@
       }
 
       body {
-        padding: 8px;
         display: flex;
-        flex-direction: column;
-        gap: 8px;
+        align-items: center;
+        justify-content: center;
       }
 
       button {
@@ -78,239 +80,438 @@
       }
 
       /* ---------------------------------------------------------
-         (A) BLOCO SUPERIOR (~45% DA ALTURA): VU + NOTA + CENTS + HZ
+         COMPACT PHONE SHELL (CENTERED ON TABLETS WITHOUT STRETCHING)
       --------------------------------------------------------- */
-      .vu-block {
-        flex: 45 1 0%;
-        min-height: 0;
+      .app-shell {
+        max-width: 450px;
+        max-height: 820px;
         width: 100%;
-        max-width: 1120px;
-        margin: 0 auto;
-        position: relative;
-        background: radial-gradient(
-          circle at 50% 65%,
-          #191e28 0%,
-          #141720 62%,
-          #101319 100%
-        );
-        border: 1px solid var(--border-hairline);
-        border-radius: 14px;
-        padding: 8px 14px 10px;
+        height: 100dvh;
+        margin: auto;
+        padding: 8px;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
+        gap: 8px;
+        background-color: var(--bg-stage);
         overflow: hidden;
+      }
+
+      @media (min-width: 480px), (min-height: 840px) {
+        .app-shell {
+          border-radius: 22px;
+          border: 1px solid var(--border-hairline);
+          box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         (A) TOP BLOCK (~44%): HIGH-CONTRAST DEEP BLACK VU (#090c12)
+      --------------------------------------------------------- */
+      .vu-block {
+        flex: 44 1 0%;
+        min-height: 0;
+        width: 100%;
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        background-color: #090c12;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          0 8px 26px rgba(0, 0, 0, 0.72);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .vu-face {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        border-radius: 13px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            ellipse 86% 78% at 50% 82%,
+            #101622 0%,
+            #090c12 58%,
+            #05070b 100%
+          );
+        box-shadow:
+          inset 0 2px 18px rgba(0, 0, 0, 0.9),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
       }
 
       .settings-btn {
         position: absolute;
         top: 8px;
         right: 8px;
-        z-index: 10;
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
+        z-index: 15;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.15rem;
+        font-size: 1.02rem;
         line-height: 1;
-        background-color: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border-hairline);
-        color: var(--text-secondary);
-        transition: background-color 140ms ease, transform 140ms ease;
+        background-color: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        transition: background-color 140ms ease, transform 120ms ease;
       }
 
       .settings-btn:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: var(--text-primary);
+        background-color: rgba(255, 255, 255, 0.14);
       }
 
       .settings-btn:active {
         transform: scale(0.94);
       }
 
-      .vu-svg-wrap {
-        flex: 1 1 auto;
-        min-height: 0;
-        width: 100%;
-        max-width: 540px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
       .vu-svg {
+        position: relative;
+        z-index: 3;
         width: 100%;
         height: 100%;
-        max-height: 100%;
         display: block;
-        overflow: visible;
       }
 
       .vu-tick-label {
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-variant-numeric: tabular-nums;
         font-size: 11.5px;
-        font-weight: 600;
-        fill: #94a3b8;
+        font-weight: 500;
+        fill: #ffffff;
         text-anchor: middle;
         dominant-baseline: middle;
+        letter-spacing: -0.01em;
       }
 
       .vu-tick-label.zero {
-        fill: #4ade80;
+        fill: #00ff66;
         font-weight: 700;
-        font-size: 12.5px;
+        font-size: 13px;
+        filter: drop-shadow(0 0 6px rgba(0, 255, 102, 0.9));
       }
 
-      .vu-unit-tag {
+      .vu-scale-tag {
         font-family: var(--font-mono);
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        fill: #64748b;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        fill: rgba(255, 255, 255, 0.45);
         text-anchor: middle;
       }
 
-      .readout-bar {
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(14px, 3.5vw, 28px);
-        width: 100%;
-        min-height: 54px;
-        padding-top: 2px;
+      .vu-brand-mark {
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        fill: rgba(255, 255, 255, 0.28);
+        text-anchor: middle;
       }
 
-      .note-display {
-        display: inline-flex;
+      /* Embedded circular digital note hub at base center of the arc */
+      .vu-bottom-hud {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+        padding: 0 10px 8px;
+        pointer-events: none;
+      }
+
+      .hud-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 6px;
+      }
+
+      .hud-side.left {
+        align-items: flex-start;
+      }
+
+      .hud-side.right {
+        align-items: flex-end;
+      }
+
+      .hud-metric {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(0.84rem, 1.95vh, 0.98rem);
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        background-color: rgba(5, 7, 11, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        padding: 3px 8px;
+        line-height: 1.25;
+        white-space: nowrap;
+        transition: color 120ms ease, border-color 120ms ease, text-shadow 120ms ease;
+      }
+
+      .hud-metric.in-tune {
+        color: #00ff66;
+        border-color: rgba(0, 255, 102, 0.55);
+        text-shadow: 0 0 10px rgba(0, 255, 102, 0.75);
+      }
+
+      .hud-unit {
+        font-size: 0.66rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.68);
+        margin-left: 2px;
+      }
+
+      .note-hub {
+        width: clamp(76px, 11.4vh, 96px);
+        height: clamp(76px, 11.4vh, 96px);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 40% 30%,
+          #141923 0%,
+          #090c12 62%,
+          #050608 100%
+        );
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        box-shadow:
+          0 0 22px rgba(0, 0, 0, 0.9),
+          inset 0 2px 12px rgba(0, 0, 0, 0.95);
+        display: flex;
         align-items: baseline;
         justify-content: center;
-        min-width: 82px;
+        padding-top: clamp(17px, 2.5vh, 22px);
         line-height: 1;
+        transition: border-color 120ms ease, box-shadow 120ms ease;
       }
 
       .note-letter {
-        font-size: clamp(2.5rem, 6.2vh, 3.8rem);
+        font-size: clamp(2.1rem, 5vh, 2.85rem);
         font-weight: 800;
-        letter-spacing: -0.03em;
-        color: var(--text-primary);
-        transition: color 120ms ease;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+        transition: color 120ms ease, text-shadow 120ms ease;
       }
 
       .note-octave {
-        font-size: clamp(1.15rem, 2.8vh, 1.65rem);
+        font-family: var(--font-mono);
+        font-size: clamp(0.85rem, 1.9vh, 1.08rem);
         font-weight: 700;
-        color: var(--text-secondary);
-        margin-left: 2px;
-        font-family: var(--font-mono);
+        color: rgba(255, 255, 255, 0.8);
+        margin-left: 1px;
       }
 
-      .note-display.in-tune .note-letter {
-        color: var(--accent-green);
+      .note-hub.in-tune {
+        border-color: #00ff66;
+        box-shadow:
+          0 0 22px rgba(0, 255, 102, 0.65),
+          0 0 6px rgba(0, 255, 102, 0.9),
+          inset 0 0 22px rgba(0, 255, 102, 0.28);
       }
 
-      .note-display.tighten .note-letter {
-        color: var(--accent-amber);
+      .note-hub.in-tune .note-letter,
+      .note-hub.in-tune .note-octave {
+        color: #00ff66;
+        text-shadow:
+          0 0 10px rgba(0, 255, 102, 0.95),
+          0 0 24px rgba(0, 255, 102, 0.65);
       }
 
-      .note-display.loosen .note-letter {
-        color: var(--accent-coral);
+      .note-hub.tighten {
+        border-color: #ffd000;
+        box-shadow:
+          0 0 18px rgba(255, 208, 0, 0.45),
+          inset 0 0 18px rgba(255, 208, 0, 0.18);
       }
 
-      .metrics-pair {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 2px;
-        min-width: 122px;
+      .note-hub.tighten .note-letter {
+        color: #ffd000;
+        text-shadow: 0 0 14px rgba(255, 208, 0, 0.75);
       }
 
-      .cents-readout {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-        font-size: clamp(1.05rem, 2.4vh, 1.35rem);
-        font-weight: 700;
-        color: var(--text-primary);
-        line-height: 1.15;
+      .note-hub.loosen {
+        border-color: #ff2a2a;
+        box-shadow:
+          0 0 18px rgba(255, 42, 42, 0.5),
+          inset 0 0 18px rgba(255, 42, 42, 0.18);
       }
 
-      .freq-readout {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-        font-size: clamp(0.85rem, 1.9vh, 1rem);
-        font-weight: 600;
-        color: var(--text-secondary);
-        line-height: 1.15;
+      .note-hub.loosen .note-letter {
+        color: #ff2a2a;
+        text-shadow: 0 0 14px rgba(255, 42, 42, 0.8);
       }
 
       /* ---------------------------------------------------------
-         (B) BLOCO INFERIOR (~55% DA ALTURA): BRAÇO DO VIOLÃO
+         (B) MIDDLE BLOCK (~20%): 61-TICK LUMINOUS STROBE BAR (±7.5 CENTS)
+      --------------------------------------------------------- */
+      .hires-block {
+        flex: 20 1 0%;
+        min-height: 0;
+        background-color: #090c12;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 10px 12px 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .hires-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+      }
+
+      .hires-arrow {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #252c3b;
+        transition: color 80ms ease, text-shadow 80ms ease;
+      }
+
+      .hires-arrow.flat-active {
+        color: #ffd000;
+        text-shadow: 0 0 12px rgba(255, 208, 0, 0.95);
+      }
+
+      .hires-arrow.center-active {
+        color: #00ff66;
+        text-shadow: 0 0 14px rgba(0, 255, 102, 1);
+      }
+
+      .hires-arrow.sharp-active {
+        color: #ff2a2a;
+        text-shadow: 0 0 12px rgba(255, 42, 42, 0.95);
+      }
+
+      .hires-housing {
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 44px;
+        max-height: 76px;
+        background-color: #050608;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 10px;
+        padding: 6px 8px;
+        box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.98);
+        display: flex;
+        align-items: center;
+      }
+
+      .hires-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .hires-scale {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.62rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .hires-scale span.zero-label {
+        color: #00ff66;
+        font-weight: 700;
+        text-shadow: 0 0 8px rgba(0, 255, 102, 0.85);
+      }
+
+      /* ---------------------------------------------------------
+         (C) BOTTOM BLOCK (~34%): HIGH-CONTRAST 7-FRET GUITAR NECK
       --------------------------------------------------------- */
       .neck-block {
-        flex: 55 1 0%;
+        flex: 36 1 0%;
         min-height: 0;
-        width: 100%;
-        max-width: 1120px;
-        margin: 0 auto;
         position: relative;
         border-radius: 14px;
         overflow: hidden;
-        border: 1px solid var(--border-strong);
-        background-color: #13161c;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background-color: #090c12;
         display: grid;
-        grid-template-columns: clamp(148px, 24vw, 210px) 1fr;
+        grid-template-columns: 138px 1fr;
       }
 
-      .auto-btn {
+      .neck-controls {
         position: absolute;
-        top: 8px;
-        right: 8px;
-        z-index: 10;
-        min-height: 32px;
-        padding: 5px 12px;
-        border-radius: 7px;
-        font-size: 0.75rem;
+        top: 6px;
+        right: 6px;
+        z-index: 12;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .neck-ctrl-btn {
+        min-height: 25px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.68rem;
         font-weight: 700;
-        letter-spacing: 0.05em;
-        background-color: rgba(15, 17, 21, 0.82);
-        color: var(--text-secondary);
-        border: 1px solid var(--border-strong);
+        letter-spacing: 0.04em;
+        background-color: rgba(5, 6, 8, 0.88);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.24);
         backdrop-filter: blur(4px);
         transition: all 140ms ease;
         white-space: nowrap;
       }
 
-      .auto-btn:hover {
-        color: var(--text-primary);
+      .neck-ctrl-btn:hover {
+        background-color: rgba(255, 255, 255, 0.14);
       }
 
       .auto-btn[aria-pressed="true"] {
-        background-color: rgba(20, 42, 28, 0.9);
-        color: var(--accent-green);
-        border-color: rgba(34, 197, 94, 0.5);
+        background-color: rgba(0, 48, 20, 0.94);
+        color: #00ff66;
+        border-color: #00ff66;
+        box-shadow: 0 0 10px rgba(0, 255, 102, 0.45);
+      }
+
+      .reset-btn:active {
+        transform: scale(0.95);
       }
 
       .pegs-column {
         height: 100%;
         display: grid;
         grid-template-rows: repeat(6, 1fr);
-        background-color: #171a22;
-        border-right: 6px solid #d6cfc2;
+        background: linear-gradient(90deg, #07090e 0%, #10141c 100%);
+        border-right: 6px solid #f5eedc; /* Crisp ivory nut */
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.85);
       }
 
       .peg-btn {
         height: 100%;
         min-height: 0;
-        padding: 0 10px;
+        padding: 0 7px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        gap: 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         transition: background-color 140ms ease;
         text-align: left;
       }
@@ -320,98 +521,142 @@
       }
 
       .peg-btn:hover {
-        background-color: rgba(255, 255, 255, 0.05);
+        background-color: rgba(255, 255, 255, 0.06);
       }
 
       .peg-btn.locked {
-        background-color: rgba(239, 68, 68, 0.16);
+        background-color: rgba(255, 42, 42, 0.22);
       }
 
-      .peg-btn.detected:not(.locked) {
-        background-color: rgba(34, 197, 94, 0.12);
+      .peg-btn.detected:not(.locked):not(.tuned-done) {
+        background-color: rgba(255, 208, 0, 0.16);
+      }
+
+      .peg-btn.tuned-done {
+        background-color: rgba(0, 255, 102, 0.18);
       }
 
       .peg-left {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
+        min-width: 0;
       }
 
       .peg-knob {
-        width: 22px;
-        height: 22px;
+        width: 19px;
+        height: 19px;
         border-radius: 50%;
-        background: radial-gradient(circle at 35% 35%, #64748b, #1e293b);
-        border: 1.5px solid #94a3b8;
+        background: radial-gradient(circle at 35% 32%, #e2e8f0, #475569 60%, #0f172a 100%);
+        border: 1.5px solid #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.65rem;
-        font-weight: 700;
-        color: #f8fafc;
+        font-size: 0.58rem;
+        font-weight: 800;
+        color: #050608;
         flex-shrink: 0;
-        transition: border-color 140ms ease, box-shadow 140ms ease;
+        transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
       }
 
       .peg-btn.locked .peg-knob {
-        border-color: var(--accent-red);
-        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
+        border-color: #ff2a2a;
+        background: radial-gradient(circle at 35% 32%, #ff8a8a, #ff2a2a 70%, #7f1d1d 100%);
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 42, 42, 0.8);
       }
 
-      .peg-btn.detected:not(.locked) .peg-knob {
-        border-color: var(--accent-green);
-        box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+      .peg-btn.tuned-done .peg-knob {
+        background: #00ff66;
+        border-color: #ffffff;
+        color: #022c12;
+        box-shadow:
+          0 0 12px rgba(0, 255, 102, 0.95),
+          0 0 22px rgba(0, 255, 102, 0.55);
+      }
+
+      .peg-btn.detected:not(.locked):not(.tuned-done) .peg-knob {
+        border-color: #ffd000;
+        box-shadow: 0 0 10px rgba(255, 208, 0, 0.75);
       }
 
       .peg-note {
-        font-size: clamp(0.85rem, 1.8vh, 0.98rem);
+        font-size: 0.84rem;
         font-weight: 700;
-        color: var(--text-primary);
-        min-width: 28px;
+        color: #ffffff;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .peg-note sub {
+        font-size: 0.6rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.78);
+        margin-left: 1px;
+      }
+
+      .peg-btn.tuned-done .peg-note,
+      .peg-btn.tuned-done .peg-note sub {
+        color: #00ff66;
+        text-shadow: 0 0 10px rgba(0, 255, 102, 0.75);
       }
 
       .peg-freq {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
-        font-size: clamp(0.68rem, 1.4vh, 0.78rem);
-        color: var(--text-secondary);
+        font-size: 0.61rem;
+        font-weight: 600;
+        color: #ffffff;
         white-space: nowrap;
+      }
+
+      .peg-btn.tuned-done .peg-freq {
+        color: #00ff66;
       }
 
       .fretboard-area {
         position: relative;
         height: 100%;
-        background: linear-gradient(180deg, #1d1512 0%, #241914 50%, #1a120f 100%);
+        background:
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 2px,
+            transparent 2px,
+            transparent 7px
+          ),
+          linear-gradient(180deg, #1b1310 0%, #241914 48%, #160f0c 100%);
       }
 
       .frets-layer {
         position: absolute;
         inset: 0;
         display: grid;
-        grid-template-columns: 1.2fr 1.12fr 1.05fr 0.98fr 0.92fr;
+        grid-template-columns: 1.24fr 1.16fr 1.09fr 1.02fr 0.96fr 0.90fr 0.85fr;
         pointer-events: none;
       }
 
       .fret-cell {
         position: relative;
-        border-right: 3px solid #94a3b8;
-        box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.65);
+        border-right: 2.5px solid #e2e8f0;
+        box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.8), 1px 0 2px rgba(255, 255, 255, 0.16);
       }
 
       .fret-cell:last-child {
-        border-right-color: #64748b;
+        border-right-color: #cbd5e1;
       }
 
       .fret-inlay {
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 14px;
-        height: 14px;
+        width: 11px;
+        height: 11px;
         border-radius: 50%;
         transform: translate(-50%, -50%);
-        background: radial-gradient(circle at 35% 35%, #e2e8f0, #94a3b8);
-        opacity: 0.4;
+        background: radial-gradient(circle at 35% 30%, #ffffff, #e2e8f0 68%, #94a3b8 100%);
+        opacity: 0.88;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.7);
       }
 
       .strings-rows {
@@ -429,7 +674,7 @@
         display: flex;
         align-items: center;
         position: relative;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         transition: background-color 140ms ease;
       }
 
@@ -438,15 +683,19 @@
       }
 
       .string-lane:hover {
-        background-color: rgba(255, 255, 255, 0.03);
+        background-color: rgba(255, 255, 255, 0.04);
       }
 
-      .string-lane.locked {
-        background-color: rgba(239, 68, 68, 0.08);
+      .string-lane.locked:not(.tuned-done) {
+        background-color: rgba(255, 42, 42, 0.12);
       }
 
-      .string-lane.detected:not(.locked) {
-        background-color: rgba(34, 197, 94, 0.07);
+      .string-lane.detected:not(.locked):not(.tuned-done) {
+        background-color: rgba(255, 208, 0, 0.09);
+      }
+
+      .string-lane.tuned-done {
+        background-color: rgba(0, 255, 102, 0.14);
       }
 
       .string-wire {
@@ -456,57 +705,75 @@
         transform-origin: center;
       }
 
-      .string-wire.s1 {
-        height: 1.5px;
-        background: linear-gradient(180deg, #f8fafc, #94a3b8);
-      }
-      .string-wire.s2 {
-        height: 2px;
-        background: linear-gradient(180deg, #f1f5f9, #94a3b8);
-      }
-      .string-wire.s3 {
-        height: 2.6px;
-        background: linear-gradient(180deg, #e2e8f0, #788496);
-      }
-      .string-wire.s4 {
-        height: 3.3px;
+      /* 6ª (top, thickest wound bronze) -> 1ª (bottom, thinnest bright steel) */
+      .string-wire.s6 {
+        height: 5px;
         background: repeating-linear-gradient(
           90deg,
-          #d6b48a 0px,
-          #d6b48a 2px,
-          #8c6b45 2px,
-          #8c6b45 3.5px
+          #f0c286 0px,
+          #f0c286 2px,
+          #8a5d2d 2px,
+          #8a5d2d 3.8px
         );
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
       }
       .string-wire.s5 {
         height: 4px;
         background: repeating-linear-gradient(
           90deg,
-          #cfa87a 0px,
-          #cfa87a 2px,
-          #7c5c38 2px,
-          #7c5c38 3.5px
+          #f2cb96 0px,
+          #f2cb96 2px,
+          #946838 2px,
+          #946838 3.5px
         );
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
       }
-      .string-wire.s6 {
-        height: 5px;
+      .string-wire.s4 {
+        height: 3.3px;
         background: repeating-linear-gradient(
           90deg,
-          #c69b68 0px,
-          #c69b68 2.2px,
-          #6b4d2c 2.2px,
-          #6b4d2c 4px
+          #f5d4a6 0px,
+          #f5d4a6 2px,
+          #9e7343 2px,
+          #9e7343 3.2px
         );
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      }
+      .string-wire.s3 {
+        height: 2.5px;
+        background: linear-gradient(180deg, #ffffff, #cbd5e1);
+        box-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
+      }
+      .string-wire.s2 {
+        height: 2px;
+        background: linear-gradient(180deg, #ffffff, #e2e8f0);
+        box-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+      }
+      .string-wire.s1 {
+        height: 1.5px;
+        background: linear-gradient(180deg, #ffffff, #f8fafc);
+        box-shadow: 0 0 3px rgba(255, 255, 255, 0.48);
       }
 
-      .string-lane.locked .string-wire {
-        box-shadow: 0 0 10px rgba(239, 68, 68, 0.65);
-        filter: brightness(1.25);
+      .string-lane.locked:not(.tuned-done) .string-wire {
+        box-shadow:
+          0 0 8px rgba(255, 42, 42, 0.95),
+          0 0 16px rgba(255, 42, 42, 0.55);
+        filter: brightness(1.3);
       }
 
-      .string-lane.detected:not(.locked) .string-wire {
-        box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
-        filter: brightness(1.2);
+      .string-lane.detected:not(.locked):not(.tuned-done) .string-wire {
+        box-shadow:
+          0 0 8px rgba(255, 208, 0, 0.85),
+          0 0 14px rgba(255, 208, 0, 0.45);
+        filter: brightness(1.22);
+      }
+
+      .string-lane.tuned-done .string-wire {
+        background: #00ff66;
+        box-shadow:
+          0 0 8px rgba(0, 255, 102, 1),
+          0 0 18px rgba(0, 255, 102, 0.75);
       }
 
       @keyframes stringVibrate {
@@ -514,16 +781,16 @@
           transform: translateY(0);
         }
         20% {
-          transform: translateY(-2.2px);
+          transform: translateY(-2px);
         }
         40% {
-          transform: translateY(2px);
+          transform: translateY(1.8px);
         }
         60% {
-          transform: translateY(-1.4px);
+          transform: translateY(-1.2px);
         }
         80% {
-          transform: translateY(1px);
+          transform: translateY(0.8px);
         }
         100% {
           transform: translateY(0);
@@ -531,17 +798,17 @@
       }
 
       .string-lane.plucked .string-wire {
-        animation: stringVibrate 180ms linear 4;
+        animation: stringVibrate 170ms linear 4;
       }
 
       /* ---------------------------------------------------------
-         MODAL DE CONFIGURAÇÕES (SETTINGS)
+         SETTINGS MODAL
       --------------------------------------------------------- */
       .modal-backdrop {
         position: fixed;
         inset: 0;
         z-index: 100;
-        background-color: rgba(5, 7, 10, 0.76);
+        background-color: rgba(5, 7, 10, 0.78);
         backdrop-filter: blur(4px);
         display: none;
         align-items: center;
@@ -562,8 +829,8 @@
         padding: 20px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+        gap: 15px;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
       }
 
       .modal-title {
@@ -576,7 +843,7 @@
       .modal-field {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 6px;
       }
 
       .modal-label {
@@ -596,7 +863,7 @@
       }
 
       .seg-btn {
-        min-height: 40px;
+        min-height: 38px;
         padding: 6px 8px;
         border-radius: 6px;
         font-size: 0.8125rem;
@@ -629,7 +896,7 @@
 
       .step-btn {
         width: 44px;
-        height: 40px;
+        height: 38px;
         border-radius: 6px;
         font-size: 1.125rem;
         font-weight: 700;
@@ -671,6 +938,42 @@
         background-color: rgba(255, 255, 255, 0.04);
       }
 
+      .switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background-color: var(--bg-inset);
+        border: 1px solid var(--border-hairline);
+        border-radius: 9px;
+        padding: 8px 12px;
+      }
+
+      .switch-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .toggle-btn {
+        min-width: 88px;
+        min-height: 34px;
+        padding: 4px 12px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        background-color: #1f2430;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-hairline);
+        transition: all 140ms ease;
+      }
+
+      .toggle-btn[aria-checked="true"] {
+        background-color: rgba(20, 48, 30, 0.95);
+        color: var(--accent-green-bright);
+        border-color: rgba(34, 197, 94, 0.5);
+      }
+
       .modal-close-btn {
         width: 100%;
         min-height: 44px;
@@ -693,120 +996,198 @@
         }
         .seg-btn,
         .step-btn,
-        .auto-btn,
+        .neck-ctrl-btn,
         .peg-btn,
         .string-lane,
-        .settings-btn {
+        .settings-btn,
+        .toggle-btn {
           transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <!-- (A) BLOCO SUPERIOR (~45% DA ALTURA) -->
-    <section class="vu-block" aria-label="Mostrador VU">
-      <button
-        type="button"
-        class="settings-btn"
-        id="settingsOpenBtn"
-        aria-label="Configurações"
-        title="Configurações"
-      >
-        ⚙️
-      </button>
+    <main class="app-shell">
+      <!-- (A) BLOCO SUPERIOR (~44%): VU PRETO PROFUNDO (#090c12) LARGURA TOTAL -->
+      <section class="vu-block" aria-label="Mostrador VU analógico">
+        <div class="vu-face">
+          <button
+            type="button"
+            class="settings-btn"
+            id="settingsOpenBtn"
+            aria-label="Configurações"
+            title="Configurações"
+          >
+            ⚙️
+          </button>
 
-      <div class="vu-svg-wrap">
-        <svg
-          class="vu-svg"
-          id="vuSvg"
-          viewBox="0 0 520 256"
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label="Medidor de desvio em cents de menos 50 a mais 50"
-        >
-          <defs>
-            <linearGradient id="needleGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#b91c1c" />
-              <stop offset="65%" stop-color="#ef4444" />
-              <stop offset="100%" stop-color="#fca5a5" />
-            </linearGradient>
-            <radialGradient id="pivotCap" cx="38%" cy="32%" r="65%">
-              <stop offset="0%" stop-color="#64748b" />
-              <stop offset="55%" stop-color="#272e3b" />
-              <stop offset="100%" stop-color="#0f1218" />
-            </radialGradient>
-          </defs>
+          <svg
+            class="vu-svg"
+            id="vuSvg"
+            viewBox="0 0 434 256"
+            preserveAspectRatio="xMidYMax meet"
+            role="img"
+            aria-label="Escala de precisão de menos 45 a mais 45 cents"
+          >
+            <defs>
+              <filter id="needleGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="434" height="256">
+                <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#ff2a2a" flood-opacity="0.95" />
+                <feDropShadow dx="0" dy="0" stdDeviation="5.5" flood-color="#ff2a2a" flood-opacity="0.5" />
+              </filter>
+              <filter id="greenGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="434" height="256">
+                <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#00ff66" flood-opacity="0.95" />
+              </filter>
+            </defs>
 
-          <path
-            id="vuTrackArc"
-            fill="none"
-            stroke="rgba(255,255,255,0.10)"
-            stroke-width="10"
-            stroke-linecap="round"
-          />
-
-          <path
-            id="vuGreenBand"
-            fill="none"
-            stroke="#22c55e"
-            stroke-width="12"
-            stroke-linecap="butt"
-            opacity="0.92"
-          />
-
-          <g id="vuTicks"></g>
-
-          <text x="260" y="138" class="vu-unit-tag">CENTS</text>
-
-          <g id="vuNeedleGroup" transform="rotate(0 260 232)">
-            <polygon
-              points="257.5,244 262.5,244 261.1,50 258.9,50"
-              fill="rgba(0,0,0,0.45)"
-              transform="translate(2, 2)"
+            <!-- Base precision arcs -->
+            <path
+              id="vuTrackArc"
+              fill="none"
+              stroke="rgba(255,255,255,0.28)"
+              stroke-width="1"
             />
-            <polygon
-              points="257.2,246 262.8,246 261.0,46 259.0,46"
-              fill="url(#needleGrad)"
+            <path
+              id="vuGreenBand"
+              fill="none"
+              stroke="#00ff66"
+              stroke-width="3.6"
+              filter="url(#greenGlow)"
             />
-          </g>
+            <path
+              id="vuOverBand"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="1"
+            />
 
-          <circle cx="260" cy="232" r="14" fill="url(#pivotCap)" stroke="#475569" stroke-width="1.5" />
-          <circle cx="260" cy="232" r="4.5" fill="#ef4444" />
-        </svg>
-      </div>
+            <!-- Generated 1-cent fine ticks (-45 to +45) and curved labels -->
+            <g id="vuTicks"></g>
 
-      <div class="readout-bar">
-        <div class="note-display" id="noteDisplay">
-          <span class="note-letter" id="noteLetter">--</span>
-          <span class="note-octave" id="noteOctave"></span>
+            <text x="217" y="114" class="vu-brand-mark">WINCK</text>
+            <text x="217" y="128" class="vu-scale-tag">CENTS</text>
+
+            <!-- Precision luminous vivid red needle (#ff2a2a) with open tip eyelet -->
+            <g id="vuNeedleGroup" transform="rotate(0 217 224)" filter="url(#needleGlow)">
+              <line
+                x1="217"
+                y1="234"
+                x2="217"
+                y2="76"
+                stroke="#ff2a2a"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="217"
+                cy="71"
+                r="4.6"
+                fill="none"
+                stroke="#ff2a2a"
+                stroke-width="1.5"
+              />
+              <line
+                x1="217"
+                y1="66.2"
+                x2="217"
+                y2="41"
+                stroke="#ff5c5c"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+
+          <!-- Circular embedded digital note display + exact cents & Hz -->
+          <div class="vu-bottom-hud">
+            <div class="hud-side left">
+              <div class="hud-metric" id="centsBox">
+                <span id="centsValue">+0.0</span><span class="hud-unit">cents</span>
+              </div>
+            </div>
+
+            <div class="note-hub" id="noteDisplay">
+              <span class="note-letter" id="noteLetter">--</span>
+              <span class="note-octave" id="noteOctave"></span>
+            </div>
+
+            <div class="hud-side right">
+              <div class="hud-metric" id="freqBox">
+                <span id="freqValue">0.00</span><span class="hud-unit">Hz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- (B) BLOCO CENTRAL (~20%): BARRA DE ALTA RESOLUÇÃO COM 61 TRAÇOS FINOS (±7.5 CENTS) -->
+      <section class="hires-block" aria-label="Medidor central de 61 traços">
+        <div class="hires-header" aria-hidden="true">
+          <span class="hires-arrow" id="hiresFlatArrow">♭ ▸</span>
+          <span class="hires-arrow" id="hiresCenterArrow">●</span>
+          <span class="hires-arrow" id="hiresSharpArrow">◂ ♯</span>
         </div>
 
-        <div class="metrics-pair">
-          <div class="cents-readout" id="centsReadout">+0.0 cents</div>
-          <div class="freq-readout" id="freqReadout">0.00 Hz</div>
+        <div class="hires-housing">
+          <svg
+            class="hires-svg"
+            id="hiresSvg"
+            viewBox="0 0 420 56"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Medidor de alta resolução de menos 7,5 a mais 7,5 cents"
+          >
+            <g id="hiresTicksGroup"></g>
+          </svg>
         </div>
-      </div>
-    </section>
 
-    <!-- (B) BLOCO INFERIOR (~55% DA ALTURA) -->
-    <section class="neck-block" aria-label="Braço do violão">
-      <button type="button" class="auto-btn" id="autoBtn" aria-pressed="true">
-        AUTO
-      </button>
-
-      <div class="pegs-column" id="pegsColumn"></div>
-
-      <div class="fretboard-area">
-        <div class="frets-layer" aria-hidden="true">
-          <div class="fret-cell"></div>
-          <div class="fret-cell"></div>
-          <div class="fret-cell"><span class="fret-inlay"></span></div>
-          <div class="fret-cell"></div>
-          <div class="fret-cell"><span class="fret-inlay"></span></div>
+        <div class="hires-scale" aria-hidden="true">
+          <span>-7.5</span>
+          <span>-5.0</span>
+          <span>-2.5</span>
+          <span class="zero-label">0</span>
+          <span>+2.5</span>
+          <span>+5.0</span>
+          <span>+7.5</span>
         </div>
-        <div class="strings-rows" id="stringsRows"></div>
-      </div>
-    </section>
+      </section>
+
+      <!-- (C) BLOCO INFERIOR (~34%): BRAÇO DE VIOLÃO REALISTA (6ª E EM CIMA ATÉ 1ª E EMBAIXO) -->
+      <section class="neck-block" aria-label="Braço de violão">
+        <div class="neck-controls">
+          <button
+            type="button"
+            class="neck-ctrl-btn reset-btn"
+            id="resetTunedBtn"
+            title="Limpar cordas afinadas"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            class="neck-ctrl-btn auto-btn"
+            id="autoBtn"
+            aria-pressed="true"
+          >
+            AUTO
+          </button>
+        </div>
+
+        <div class="pegs-column" id="pegsColumn"></div>
+
+        <div class="fretboard-area">
+          <div class="frets-layer" aria-hidden="true">
+            <div class="fret-cell"></div>
+            <div class="fret-cell"></div>
+            <div class="fret-cell"><span class="fret-inlay"></span></div>
+            <div class="fret-cell"></div>
+            <div class="fret-cell"><span class="fret-inlay"></span></div>
+            <div class="fret-cell"></div>
+            <div class="fret-cell"><span class="fret-inlay"></span></div>
+          </div>
+          <div class="strings-rows" id="stringsRows"></div>
+        </div>
+      </section>
+    </main>
 
     <!-- MODAL DE CONFIGURAÇÕES -->
     <div
@@ -879,6 +1260,19 @@
           </div>
         </div>
 
+        <div class="switch-row">
+          <span class="switch-label">Bip de confirmação</span>
+          <button
+            type="button"
+            class="toggle-btn"
+            id="beepToggleBtn"
+            role="switch"
+            aria-checked="true"
+          >
+            Ligado
+          </button>
+        </div>
+
         <button type="button" class="modal-close-btn" id="settingsCloseBtn">
           Fechar
         </button>
@@ -890,66 +1284,69 @@
         "use strict";
 
         // ---------------------------------------------------------
-        // 1. MUSICAL THEORY & TUNING DEFINITIONS
+        // 1. MUSICAL THEORY, TUNINGS & PRECISION PRESETS
         // ---------------------------------------------------------
+        const STORAGE_KEY = "afinador_winck_prefs_v1";
         const NOTE_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 
+        // Ordered from 6th string (top, E2) down to 1st string (bottom, E4)
         const TUNINGS = {
           padrao: {
             label: "Padrão",
             strings: [
-              { num: 1, midi: 64, name: "E", octave: 4 },
-              { num: 2, midi: 59, name: "B", octave: 3 },
-              { num: 3, midi: 55, name: "G", octave: 3 },
-              { num: 4, midi: 50, name: "D", octave: 3 },
+              { num: 6, midi: 40, name: "E", octave: 2 },
               { num: 5, midi: 45, name: "A", octave: 2 },
-              { num: 6, midi: 40, name: "E", octave: 2 }
+              { num: 4, midi: 50, name: "D", octave: 3 },
+              { num: 3, midi: 55, name: "G", octave: 3 },
+              { num: 2, midi: 59, name: "B", octave: 3 },
+              { num: 1, midi: 64, name: "E", octave: 4 }
             ]
           },
           meio_tom: {
             label: "½ Tom ↓",
             strings: [
-              { num: 1, midi: 63, name: "Eb", octave: 4 },
-              { num: 2, midi: 58, name: "Bb", octave: 3 },
-              { num: 3, midi: 54, name: "Gb", octave: 3 },
-              { num: 4, midi: 49, name: "Db", octave: 3 },
+              { num: 6, midi: 39, name: "Eb", octave: 2 },
               { num: 5, midi: 44, name: "Ab", octave: 2 },
-              { num: 6, midi: 39, name: "Eb", octave: 2 }
+              { num: 4, midi: 49, name: "Db", octave: 3 },
+              { num: 3, midi: 54, name: "Gb", octave: 3 },
+              { num: 2, midi: 58, name: "Bb", octave: 3 },
+              { num: 1, midi: 63, name: "Eb", octave: 4 }
             ]
           },
           cromatico: {
             label: "Cromático",
             strings: [
-              { num: 1, midi: 64, name: "E", octave: 4 },
-              { num: 2, midi: 59, name: "B", octave: 3 },
-              { num: 3, midi: 55, name: "G", octave: 3 },
-              { num: 4, midi: 50, name: "D", octave: 3 },
+              { num: 6, midi: 40, name: "E", octave: 2 },
               { num: 5, midi: 45, name: "A", octave: 2 },
-              { num: 6, midi: 40, name: "E", octave: 2 }
+              { num: 4, midi: 50, name: "D", octave: 3 },
+              { num: 3, midi: 55, name: "G", octave: 3 },
+              { num: 2, midi: 59, name: "B", octave: 3 },
+              { num: 1, midi: 64, name: "E", octave: 4 }
             ]
           }
         };
 
+        // Strict harmonic clarity (CMNDF value) & RMS thresholds
         const SENSITIVITY_PRESETS = {
           palco: {
-            rmsGate: 0.016,
-            yinThreshold: 0.11,
-            yinFallback: 0.16,
-            holdMs: 550
+            minRms: 0.035,
+            maxClarity: 0.045,
+            holdMs: 650
           },
           normal: {
-            rmsGate: 0.0055,
-            yinThreshold: 0.15,
-            yinFallback: 0.22,
-            holdMs: 700
+            minRms: 0.015,
+            maxClarity: 0.08,
+            holdMs: 750
           },
           alta: {
-            rmsGate: 0.0016,
-            yinThreshold: 0.19,
-            yinFallback: 0.27,
-            holdMs: 850
+            minRms: 0.005,
+            maxClarity: 0.13,
+            holdMs: 900
           }
         };
+
+        const IN_TUNE_LOCK_CENTS = 1.8;
+        const IN_TUNE_LOCK_MS = 600; // 0.6 segundo
 
         function midiToFreq(midi, a4Ref) {
           return a4Ref * Math.pow(2, (midi - 69) / 12);
@@ -959,13 +1356,48 @@
           return 69 + 12 * Math.log2(freq / a4Ref);
         }
 
+        function loadPrefs() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            return typeof parsed === "object" && parsed ? parsed : {};
+          } catch (_) {
+            return {};
+          }
+        }
+
+        function savePrefs() {
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                sensitivity: state.sensitivity,
+                tuning: state.tuning,
+                a4: state.a4,
+                beepOnTune: state.beepOnTune
+              })
+            );
+          } catch (_) {
+            // Ignora silenciosamente se localStorage estiver bloqueado
+          }
+        }
+
         // ---------------------------------------------------------
         // 2. STATE
         // ---------------------------------------------------------
+        const saved = loadPrefs();
         const state = {
-          a4: 440,
-          sensitivity: "normal",
-          tuning: "padrao",
+          a4:
+            typeof saved.a4 === "number" && saved.a4 >= 425 && saved.a4 <= 455
+              ? Math.round(saved.a4)
+              : 440,
+          sensitivity:
+            saved.sensitivity && SENSITIVITY_PRESETS[saved.sensitivity]
+              ? saved.sensitivity
+              : "normal",
+          tuning: saved.tuning && TUNINGS[saved.tuning] ? saved.tuning : "padrao",
+          beepOnTune: typeof saved.beepOnTune === "boolean" ? saved.beepOnTune : true,
           lockedStringNum: null,
           micActive: false,
           detectedStringNum: null,
@@ -973,11 +1405,15 @@
           displayCents: 0,
           hasSignal: false,
           lastValidTime: 0,
+          lastRawTime: 0,
           lastFreq: 0,
           lastNoteName: "--",
           lastOctave: "",
           lastCents: 0,
-          freqHistory: []
+          recentReadings: [],
+          tunedStrings: new Set(),
+          inTuneStringNum: null,
+          inTuneSince: 0
         };
 
         // ---------------------------------------------------------
@@ -985,14 +1421,20 @@
         // ---------------------------------------------------------
         const vuTrackArc = document.getElementById("vuTrackArc");
         const vuGreenBand = document.getElementById("vuGreenBand");
+        const vuOverBand = document.getElementById("vuOverBand");
         const vuTicks = document.getElementById("vuTicks");
         const vuNeedleGroup = document.getElementById("vuNeedleGroup");
 
         const noteDisplay = document.getElementById("noteDisplay");
         const noteLetter = document.getElementById("noteLetter");
         const noteOctave = document.getElementById("noteOctave");
-        const centsReadout = document.getElementById("centsReadout");
-        const freqReadout = document.getElementById("freqReadout");
+        const centsValue = document.getElementById("centsValue");
+        const freqValue = document.getElementById("freqValue");
+
+        const hiresTicksGroup = document.getElementById("hiresTicksGroup");
+        const hiresFlatArrow = document.getElementById("hiresFlatArrow");
+        const hiresCenterArrow = document.getElementById("hiresCenterArrow");
+        const hiresSharpArrow = document.getElementById("hiresSharpArrow");
 
         const settingsOpenBtn = document.getElementById("settingsOpenBtn");
         const settingsModal = document.getElementById("settingsModal");
@@ -1000,10 +1442,12 @@
         const a4Dec = document.getElementById("a4Dec");
         const a4Inc = document.getElementById("a4Inc");
         const a4Display = document.getElementById("a4Display");
+        const beepToggleBtn = document.getElementById("beepToggleBtn");
         const sensitivityBtns = document.querySelectorAll("[data-sens]");
         const tuningBtns = document.querySelectorAll("[data-tuning]");
 
         const autoBtn = document.getElementById("autoBtn");
+        const resetTunedBtn = document.getElementById("resetTunedBtn");
         const pegsColumn = document.getElementById("pegsColumn");
         const stringsRows = document.getElementById("stringsRows");
 
@@ -1022,7 +1466,7 @@
               wakeLockSentinel = null;
             });
           } catch (_) {
-            // Ignora silenciosamente se bloqueado por bateria ou política do navegador
+            // Ignora silenciosamente se não permitido
           }
         }
 
@@ -1036,15 +1480,16 @@
         });
 
         // ---------------------------------------------------------
-        // 5. SVG VU GAUGE GEOMETRY (-50 to +50 cents)
+        // 5. HIGH-DEFINITION SVG VU GAUGE (-45 TO +45 CENTS, 1-CENT TICKS)
         // ---------------------------------------------------------
-        const VU_CX = 260;
-        const VU_CY = 232;
-        const VU_R = 178;
-        const VU_MAX_ANGLE = 74;
+        const VU_CX = 217;
+        const VU_CY = 224;
+        const VU_R = 172;
+        const VU_MAX_CENTS = 45;
+        const VU_MAX_ANGLE = 68; // degrees from vertical (-68 to +68)
 
         function centsToAngle(cents) {
-          return (cents / 50) * VU_MAX_ANGLE;
+          return (cents / VU_MAX_CENTS) * VU_MAX_ANGLE;
         }
 
         function polarToCartesian(cx, cy, r, angleFromTopDeg) {
@@ -1063,23 +1508,56 @@
         }
 
         function buildVuGauge() {
-          vuTrackArc.setAttribute("d", describeArc(VU_CX, VU_CY, VU_R, -VU_MAX_ANGLE, VU_MAX_ANGLE));
-
-          const greenStart = centsToAngle(-3);
-          const greenEnd = centsToAngle(3);
-          vuGreenBand.setAttribute("d", describeArc(VU_CX, VU_CY, VU_R, greenStart, greenEnd));
+          vuTrackArc.setAttribute(
+            "d",
+            describeArc(VU_CX, VU_CY, VU_R, -VU_MAX_ANGLE, VU_MAX_ANGLE)
+          );
+          vuGreenBand.setAttribute(
+            "d",
+            describeArc(VU_CX, VU_CY, VU_R, centsToAngle(-3), centsToAngle(3))
+          );
+          vuOverBand.setAttribute(
+            "d",
+            describeArc(VU_CX, VU_CY, VU_R - 20, -VU_MAX_ANGLE, VU_MAX_ANGLE)
+          );
 
           const svgNS = "http://www.w3.org/2000/svg";
           vuTicks.innerHTML = "";
 
-          for (let c = -50; c <= 50; c += 5) {
+          // High-contrast crisp ticks: 1.0px every 1c, 1.4px every 5c, 1.8px every 10c
+          for (let c = -45; c <= 45; c += 1) {
             const angle = centsToAngle(c);
             const isMajor = c % 10 === 0;
+            const isMid = !isMajor && c % 5 === 0;
             const isZero = c === 0;
             const inGreen = Math.abs(c) <= 3;
 
-            const outerR = VU_R + (isMajor ? 10 : 5);
-            const innerR = VU_R - (isMajor ? 12 : 7);
+            let innerR = VU_R - 7;
+            let outerR = VU_R + 3;
+            let strokeWidth = "1";
+            let strokeColor = "rgba(255, 255, 255, 0.72)";
+
+            if (isMid) {
+              innerR = VU_R - 11;
+              outerR = VU_R + 5;
+              strokeWidth = "1.4";
+              strokeColor = "#ffffff";
+            }
+            if (isMajor) {
+              innerR = VU_R - 16;
+              outerR = VU_R + 8;
+              strokeWidth = "1.8";
+              strokeColor = "#ffffff";
+            }
+            if (isZero) {
+              innerR = VU_R - 20;
+              outerR = VU_R + 10;
+              strokeWidth = "2.2";
+              strokeColor = "#00ff66";
+            } else if (inGreen) {
+              strokeColor = "#00ff66";
+            }
+
             const p1 = polarToCartesian(VU_CX, VU_CY, innerR, angle);
             const p2 = polarToCartesian(VU_CX, VU_CY, outerR, angle);
 
@@ -1088,43 +1566,157 @@
             line.setAttribute("y1", p1.y.toFixed(2));
             line.setAttribute("x2", p2.x.toFixed(2));
             line.setAttribute("y2", p2.y.toFixed(2));
-            line.setAttribute(
-              "stroke",
-              isZero ? "#4ade80" : inGreen ? "#22c55e" : isMajor ? "#cbd5e1" : "#64748b"
-            );
-            line.setAttribute("stroke-width", isZero ? "2.6" : isMajor ? "2" : "1.2");
+            line.setAttribute("stroke", strokeColor);
+            line.setAttribute("stroke-width", strokeWidth);
             line.setAttribute("stroke-linecap", "round");
+            if (inGreen) {
+              line.setAttribute("filter", "url(#greenGlow)");
+            }
             vuTicks.appendChild(line);
 
+            // Curved numeric labels every 10 cents (-40..+40) in pure white (#ffffff)
             if (isMajor) {
-              const labelPos = polarToCartesian(VU_CX, VU_CY, VU_R + 26, angle);
+              const labelPos = polarToCartesian(VU_CX, VU_CY, VU_R + 21, angle);
               const text = document.createElementNS(svgNS, "text");
               text.setAttribute("x", labelPos.x.toFixed(2));
               text.setAttribute("y", labelPos.y.toFixed(2));
+              text.setAttribute(
+                "transform",
+                `rotate(${angle.toFixed(2)} ${labelPos.x.toFixed(2)} ${labelPos.y.toFixed(2)})`
+              );
               text.setAttribute("class", isZero ? "vu-tick-label zero" : "vu-tick-label");
               text.textContent = c > 0 ? `+${c}` : `${c}`;
               vuTicks.appendChild(text);
             }
           }
-
-          [-3, 3].forEach((bound) => {
-            const angle = centsToAngle(bound);
-            const p1 = polarToCartesian(VU_CX, VU_CY, VU_R - 9, angle);
-            const p2 = polarToCartesian(VU_CX, VU_CY, VU_R + 8, angle);
-            const line = document.createElementNS(svgNS, "line");
-            line.setAttribute("x1", p1.x.toFixed(2));
-            line.setAttribute("y1", p1.y.toFixed(2));
-            line.setAttribute("x2", p2.x.toFixed(2));
-            line.setAttribute("y2", p2.y.toFixed(2));
-            line.setAttribute("stroke", "#4ade80");
-            line.setAttribute("stroke-width", "1.4");
-            line.setAttribute("opacity", "0.85");
-            vuTicks.appendChild(line);
-          });
         }
 
         // ---------------------------------------------------------
-        // 6. GUITAR NECK RENDERING & REFERENCE SYNTHESIS
+        // 6. HIGH-RESOLUTION 61-TICK LUMINOUS LED BAR (±7.5 CENTS)
+        // ---------------------------------------------------------
+        const hiresTicks = [];
+
+        function buildHiResBar() {
+          const svgNS = "http://www.w3.org/2000/svg";
+          hiresTicksGroup.innerHTML = "";
+          hiresTicks.length = 0;
+
+          const startX = 12;
+          const endX = 408;
+          const totalTicks = 61; // index -30..+30
+          const stepX = (endX - startX) / (totalTicks - 1);
+          const cy = 28;
+
+          for (let idx = -30; idx <= 30; idx++) {
+            const x = startX + (idx + 30) * stepX;
+            const isZero = idx === 0;
+            const isMajor = idx % 10 === 0; // -7.5, -5.0, -2.5, 0, +2.5, +5.0, +7.5
+            const isMid = !isMajor && idx % 2 === 0;
+
+            let halfH = 11;
+            let baseW = "1.2";
+            if (isMid) halfH = 14.5;
+            if (isMajor) {
+              halfH = 19.5;
+              baseW = "1.7";
+            }
+            if (isZero) {
+              halfH = 25;
+              baseW = "2.8";
+            }
+
+            const line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", x.toFixed(2));
+            line.setAttribute("x2", x.toFixed(2));
+            line.setAttribute("y1", (cy - halfH).toFixed(2));
+            line.setAttribute("y2", (cy + halfH).toFixed(2));
+            line.setAttribute("stroke", isZero ? "#0d3a20" : "#151922");
+            line.setAttribute("stroke-width", baseW);
+            line.setAttribute("stroke-linecap", "round");
+
+            hiresTicksGroup.appendChild(line);
+            hiresTicks.push({
+              idx,
+              el: line,
+              baseW,
+              isZero,
+              isMajor
+            });
+          }
+        }
+
+        function updateHiResBar(active, cents) {
+          hiresFlatArrow.className = "hires-arrow";
+          hiresCenterArrow.className = "hires-arrow";
+          hiresSharpArrow.className = "hires-arrow";
+
+          if (!active) {
+            for (let k = 0; k < hiresTicks.length; k++) {
+              const t = hiresTicks[k];
+              t.el.setAttribute("stroke", t.isZero ? "#0d3a20" : "#151922");
+              t.el.setAttribute("stroke-width", t.baseW);
+              t.el.style.filter = "none";
+            }
+            return;
+          }
+
+          const targetIdx = Math.max(-30, Math.min(30, cents / 0.25));
+          const inTune = Math.abs(cents) <= IN_TUNE_LOCK_CENTS;
+
+          if (inTune) {
+            hiresCenterArrow.classList.add("center-active");
+          } else if (cents < 0) {
+            hiresFlatArrow.classList.add("flat-active");
+          } else {
+            hiresSharpArrow.classList.add("sharp-active");
+          }
+
+          for (let k = 0; k < hiresTicks.length; k++) {
+            const t = hiresTicks[k];
+            const absIdx = Math.abs(t.idx);
+            const dist = Math.abs(t.idx - targetIdx);
+
+            // Outer ticks = vivid red (#ff2a2a), mid ticks = gold yellow (#ffd000), center = neon green (#00ff66)
+            const tickColor =
+              absIdx <= 6 ? "#00ff66" : absIdx <= 18 ? "#ffd000" : "#ff2a2a";
+
+            const betweenZeroAndTarget =
+              (targetIdx < 0 && t.idx >= Math.floor(targetIdx) && t.idx < 0) ||
+              (targetIdx > 0 && t.idx <= Math.ceil(targetIdx) && t.idx > 0);
+
+            if (inTune && t.isZero) {
+              t.el.setAttribute("stroke", "#00ff66");
+              t.el.setAttribute("stroke-width", "3.6");
+              t.el.style.filter =
+                "drop-shadow(0 0 6px #00ff66) drop-shadow(0 0 12px rgba(0,255,102,0.85))";
+            } else if (inTune && dist <= 2.4) {
+              t.el.setAttribute("stroke", "#00ff66");
+              t.el.setAttribute("stroke-width", "2.2");
+              t.el.style.filter = "drop-shadow(0 0 5px rgba(0,255,102,0.9))";
+            } else if (dist <= 0.8) {
+              t.el.setAttribute("stroke", tickColor);
+              t.el.setAttribute("stroke-width", "3.0");
+              t.el.style.filter = `drop-shadow(0 0 6px ${tickColor}) drop-shadow(0 0 12px ${tickColor})`;
+            } else if (dist <= 2.2) {
+              t.el.setAttribute("stroke", tickColor);
+              t.el.setAttribute("stroke-width", "2.1");
+              t.el.style.filter = `drop-shadow(0 0 4px ${tickColor})`;
+            } else if (betweenZeroAndTarget) {
+              const dimColor =
+                absIdx <= 6 ? "#0f5c2e" : absIdx <= 18 ? "#7a6300" : "#751717";
+              t.el.setAttribute("stroke", dimColor);
+              t.el.setAttribute("stroke-width", t.baseW);
+              t.el.style.filter = "none";
+            } else {
+              t.el.setAttribute("stroke", t.isZero ? "#0d3a20" : "#151922");
+              t.el.setAttribute("stroke-width", t.baseW);
+              t.el.style.filter = "none";
+            }
+          }
+        }
+
+        // ---------------------------------------------------------
+        // 7. WEB AUDIO CONTEXT, REFERENCE TONE & LOCK-IN BEEP
         // ---------------------------------------------------------
         let audioCtx = null;
         let analyser = null;
@@ -1138,7 +1730,7 @@
             audioCtx = new AudioCtx({ latencyHint: "interactive" });
           }
           if (audioCtx.state === "suspended") {
-            audioCtx.resume();
+            audioCtx.resume().catch(() => {});
           }
           return audioCtx;
         }
@@ -1151,11 +1743,11 @@
           const filter = ctx.createBiquadFilter();
           filter.type = "lowpass";
           filter.frequency.setValueAtTime(Math.min(freq * 6, 2600), now);
-          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.8, 220), now + 1.2);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.8, 220), now + 1.25);
 
           master.gain.setValueAtTime(0.0001, now);
           master.gain.linearRampToValueAtTime(0.28, now + 0.012);
-          master.gain.exponentialRampToValueAtTime(0.0008, now + 1.65);
+          master.gain.exponentialRampToValueAtTime(0.0008, now + 1.7);
 
           const partials = [
             { ratio: 1, type: "triangle", gain: 0.72 },
@@ -1172,13 +1764,37 @@
             osc.connect(pGain);
             pGain.connect(filter);
             osc.start(now);
-            osc.stop(now + 1.7);
+            osc.stop(now + 1.75);
           });
 
           filter.connect(master);
           master.connect(ctx.destination);
         }
 
+        function playInTuneBeep() {
+          if (!state.beepOnTune) return;
+          const ctx = ensureAudioContext();
+          const now = ctx.currentTime;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1046.5, now);
+          osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.045);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.2);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+
+        // ---------------------------------------------------------
+        // 8. GUITAR NECK RENDERING & CHECKLIST LOGIC
+        // ---------------------------------------------------------
         function renderNeck() {
           const strings = TUNINGS[state.tuning].strings;
           pegsColumn.innerHTML = "";
@@ -1187,24 +1803,26 @@
           strings.forEach((str) => {
             const freq = midiToFreq(str.midi, state.a4);
             const isLocked = state.lockedStringNum === str.num;
-            const isDetected = state.detectedStringNum === str.num && state.hasSignal;
+            const isDetected = state.hasSignal && state.detectedStringNum === str.num;
+            const isTuned = state.tunedStrings.has(str.num);
 
             const pegBtn = document.createElement("button");
             pegBtn.type = "button";
             pegBtn.className = "peg-btn";
             if (isLocked) pegBtn.classList.add("locked");
             if (isDetected) pegBtn.classList.add("detected");
+            if (isTuned) pegBtn.classList.add("tuned-done");
             pegBtn.dataset.stringNum = String(str.num);
             pegBtn.setAttribute(
               "aria-label",
-              `${str.num}ª corda ${str.name}${str.octave}, ${freq.toFixed(2)} Hz`
+              `${str.num}ª corda ${str.name}${str.octave}, ${freq.toFixed(1)} Hz`
             );
             pegBtn.innerHTML = `
               <span class="peg-left">
-                <span class="peg-knob">${str.num}ª</span>
+                <span class="peg-knob">${isTuned ? "✓" : str.num}</span>
                 <span class="peg-note">${str.name}<sub>${str.octave}</sub></span>
               </span>
-              <span class="peg-freq">${freq.toFixed(2)} Hz</span>
+              <span class="peg-freq">${freq.toFixed(1)} Hz</span>
             `;
             pegBtn.addEventListener("click", () => handleStringClick(str.num));
             pegsColumn.appendChild(pegBtn);
@@ -1214,6 +1832,7 @@
             laneBtn.className = "string-lane";
             if (isLocked) laneBtn.classList.add("locked");
             if (isDetected) laneBtn.classList.add("detected");
+            if (isTuned) laneBtn.classList.add("tuned-done");
             laneBtn.dataset.stringNum = String(str.num);
             laneBtn.setAttribute(
               "aria-label",
@@ -1233,14 +1852,21 @@
 
           pegBtns.forEach((btn) => {
             const num = Number(btn.dataset.stringNum);
+            const isTuned = state.tunedStrings.has(num);
             btn.classList.toggle("locked", state.lockedStringNum === num);
             btn.classList.toggle("detected", state.hasSignal && state.detectedStringNum === num);
+            btn.classList.toggle("tuned-done", isTuned);
+            const knob = btn.querySelector(".peg-knob");
+            if (knob) {
+              knob.textContent = isTuned ? "✓" : String(num);
+            }
           });
 
           laneBtns.forEach((btn) => {
             const num = Number(btn.dataset.stringNum);
             btn.classList.toggle("locked", state.lockedStringNum === num);
             btn.classList.toggle("detected", state.hasSignal && state.detectedStringNum === num);
+            btn.classList.toggle("tuned-done", state.tunedStrings.has(num));
           });
         }
 
@@ -1254,9 +1880,13 @@
 
         function handleStringClick(stringNum) {
           state.lockedStringNum = stringNum;
-          state.freqHistory = [];
+          state.recentReadings = [];
+          state.inTuneStringNum = null;
+          state.inTuneSince = 0;
+
           const strings = TUNINGS[state.tuning].strings;
           const str = strings.find((s) => s.num === stringNum);
+          if (!str) return;
           const freq = midiToFreq(str.midi, state.a4);
 
           playReferenceTone(freq);
@@ -1266,14 +1896,38 @@
 
         autoBtn.addEventListener("click", () => {
           state.lockedStringNum = null;
-          state.freqHistory = [];
+          state.recentReadings = [];
+          state.inTuneStringNum = null;
+          state.inTuneSince = 0;
           renderNeck();
         });
 
+        resetTunedBtn.addEventListener("click", () => {
+          state.tunedStrings.clear();
+          state.inTuneStringNum = null;
+          state.inTuneSince = 0;
+          updateNeckHighlightClasses();
+        });
+
         // ---------------------------------------------------------
-        // 7. SETTINGS MODAL & CONTROLS HANDLERS
+        // 9. SETTINGS MODAL & SAVED PREFERENCES (localStorage)
         // ---------------------------------------------------------
+        function syncSettingsUI() {
+          sensitivityBtns.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.sens === state.sensitivity))
+          );
+          tuningBtns.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.tuning === state.tuning))
+          );
+          a4Display.textContent = `${state.a4} Hz`;
+          a4Dec.disabled = state.a4 <= 425;
+          a4Inc.disabled = state.a4 >= 455;
+          beepToggleBtn.setAttribute("aria-checked", String(state.beepOnTune));
+          beepToggleBtn.textContent = state.beepOnTune ? "Ligado" : "Desligado";
+        }
+
         function openSettingsModal() {
+          syncSettingsUI();
           settingsModal.classList.add("open");
         }
 
@@ -1284,9 +1938,7 @@
         settingsOpenBtn.addEventListener("click", openSettingsModal);
         settingsCloseBtn.addEventListener("click", closeSettingsModal);
         settingsModal.addEventListener("click", (e) => {
-          if (e.target === settingsModal) {
-            closeSettingsModal();
-          }
+          if (e.target === settingsModal) closeSettingsModal();
         });
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && settingsModal.classList.contains("open")) {
@@ -1297,31 +1949,35 @@
         sensitivityBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             state.sensitivity = btn.dataset.sens;
-            sensitivityBtns.forEach((b) =>
-              b.setAttribute("aria-pressed", String(b === btn))
-            );
+            state.recentReadings = [];
+            syncSettingsUI();
+            savePrefs();
           });
         });
 
         tuningBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
+            if (state.tuning !== btn.dataset.tuning) {
+              state.tunedStrings.clear();
+            }
             state.tuning = btn.dataset.tuning;
             if (state.tuning === "cromatico") {
               state.lockedStringNum = null;
             }
-            state.freqHistory = [];
-            tuningBtns.forEach((b) =>
-              b.setAttribute("aria-pressed", String(b === btn))
-            );
+            state.recentReadings = [];
+            state.inTuneStringNum = null;
+            state.inTuneSince = 0;
+            syncSettingsUI();
+            savePrefs();
             renderNeck();
           });
         });
 
         function updateA4(nextA4) {
           state.a4 = Math.max(425, Math.min(455, nextA4));
-          a4Display.textContent = `${state.a4} Hz`;
-          a4Dec.disabled = state.a4 <= 425;
-          a4Inc.disabled = state.a4 >= 455;
+          state.recentReadings = [];
+          syncSettingsUI();
+          savePrefs();
           renderNeck();
         }
 
@@ -1329,8 +1985,14 @@
         a4Inc.addEventListener("click", () => updateA4(state.a4 + 1));
         a4Display.addEventListener("click", () => updateA4(440));
 
+        beepToggleBtn.addEventListener("click", () => {
+          state.beepOnTune = !state.beepOnTune;
+          syncSettingsUI();
+          savePrefs();
+        });
+
         // ---------------------------------------------------------
-        // 8. HIGH-PRECISION YIN PITCH ENGINE + PARABOLIC INTERP
+        // 10. HIGH-PRECISION YIN ENGINE + STRICT CLARITY FILTER
         // ---------------------------------------------------------
         function nextPowerOf2(n) {
           let p = 2048;
@@ -1348,7 +2010,7 @@
             sumSq += v * v;
           }
           const rms = Math.sqrt(sumSq / n);
-          if (rms < preset.rmsGate) {
+          if (rms <= preset.minRms) {
             return null;
           }
 
@@ -1383,31 +2045,22 @@
           }
 
           let bestTau = -1;
+          let bestClarity = 1;
           for (let tau = tauMin; tau <= tauMax; tau++) {
-            if (cmndf[tau] < preset.yinThreshold) {
+            if (cmndf[tau] < preset.maxClarity) {
               while (tau + 1 <= tauMax && cmndf[tau + 1] < cmndf[tau]) {
                 tau++;
               }
               bestTau = tau;
+              bestClarity = cmndf[tau];
               break;
             }
           }
 
-          if (bestTau === -1) {
-            let minVal = 1;
-            let minIdx = -1;
-            for (let tau = tauMin; tau <= tauMax; tau++) {
-              if (cmndf[tau] < minVal) {
-                minVal = cmndf[tau];
-                minIdx = tau;
-              }
-            }
-            if (minIdx !== -1 && minVal < preset.yinFallback) {
-              bestTau = minIdx;
-            }
+          if (bestTau === -1 || bestClarity >= preset.maxClarity) {
+            return null;
           }
-
-          if (bestTau === -1 || bestTau < 2 || bestTau >= tauMax + 1) {
+          if (bestTau < 2 || bestTau >= tauMax + 1) {
             return null;
           }
 
@@ -1432,7 +2085,7 @@
         }
 
         // ---------------------------------------------------------
-        // 9. NOTE MATCHING & READOUT UPDATES
+        // 11. NOTE MATCHING, 5-FRAME CONSENSUS & READOUT UPDATES
         // ---------------------------------------------------------
         function matchPitchToTarget(freq) {
           const strings = TUNINGS[state.tuning].strings;
@@ -1444,6 +2097,7 @@
             return {
               noteName: target.name,
               octave: target.octave,
+              midi: target.midi,
               cents,
               stringNum: target.num
             };
@@ -1469,6 +2123,7 @@
             return {
               noteName: bestStr.name,
               octave: bestStr.octave,
+              midi: bestStr.midi,
               cents: bestCents,
               stringNum: bestStr.num
             };
@@ -1484,18 +2139,64 @@
           return {
             noteName: NOTE_NAMES[noteIndex],
             octave,
+            midi: nearestMidi,
             cents,
             stringNum: matchingStr ? matchingStr.num : null
           };
         }
 
+        function checkFiveFrameConsensus(readings) {
+          if (readings.length < 4) return null;
+
+          const groups = new Map();
+          for (let i = 0; i < readings.length; i++) {
+            const r = readings[i];
+            const key = `${r.noteName}${r.octave}`;
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(r);
+          }
+
+          let dominant = null;
+          groups.forEach((list) => {
+            if (!dominant || list.length > dominant.length) {
+              dominant = list;
+            }
+          });
+
+          if (!dominant || dominant.length < 4) return null;
+
+          const sortedCents = dominant.map((r) => r.cents).sort((a, b) => a - b);
+          const medCents = sortedCents[Math.floor(sortedCents.length / 2)];
+          const agreeing = dominant.filter((r) => Math.abs(r.cents - medCents) <= 15);
+          if (agreeing.length < 4) return null;
+
+          const sortedFreqs = agreeing.map((r) => r.freq).sort((a, b) => a - b);
+          const stableFreq = sortedFreqs[Math.floor(sortedFreqs.length / 2)];
+          const stableCents = agreeing.reduce((acc, r) => acc + r.cents, 0) / agreeing.length;
+          const sample = agreeing[0];
+
+          return {
+            freq: stableFreq,
+            cents: stableCents,
+            noteName: sample.noteName,
+            octave: sample.octave,
+            stringNum: sample.stringNum
+          };
+        }
+
+        const centsBox = document.getElementById("centsBox");
+        const freqBox = document.getElementById("freqBox");
+
         function setReadoutUI(active, noteName, octave, cents, freq) {
           if (!active) {
-            noteDisplay.className = "note-display";
+            noteDisplay.className = "note-hub";
             noteLetter.textContent = "--";
             noteOctave.textContent = "";
-            centsReadout.textContent = "+0.0 cents";
-            freqReadout.textContent = "0.00 Hz";
+            centsValue.textContent = "+0.0";
+            freqValue.textContent = "0.00";
+            if (centsBox) centsBox.classList.remove("in-tune");
+            if (freqBox) freqBox.classList.remove("in-tune");
+            updateHiResBar(false, 0);
             return;
           }
 
@@ -1503,20 +2204,28 @@
           noteOctave.textContent = String(octave);
 
           const sign = cents >= 0 ? "+" : "";
-          centsReadout.textContent = `${sign}${cents.toFixed(1)} cents`;
-          freqReadout.textContent = `${freq.toFixed(2)} Hz`;
+          centsValue.textContent = `${sign}${cents.toFixed(1)}`;
+          freqValue.textContent = freq.toFixed(2);
 
-          if (Math.abs(cents) <= 3.0) {
-            noteDisplay.className = "note-display in-tune";
-          } else if (cents < -3.0) {
-            noteDisplay.className = "note-display tighten";
+          if (Math.abs(cents) <= IN_TUNE_LOCK_CENTS) {
+            noteDisplay.className = "note-hub in-tune";
+            if (centsBox) centsBox.classList.add("in-tune");
+            if (freqBox) freqBox.classList.add("in-tune");
+          } else if (cents < -IN_TUNE_LOCK_CENTS) {
+            noteDisplay.className = "note-hub tighten";
+            if (centsBox) centsBox.classList.remove("in-tune");
+            if (freqBox) freqBox.classList.remove("in-tune");
           } else {
-            noteDisplay.className = "note-display loosen";
+            noteDisplay.className = "note-hub loosen";
+            if (centsBox) centsBox.classList.remove("in-tune");
+            if (freqBox) freqBox.classList.remove("in-tune");
           }
+
+          updateHiResBar(true, cents);
         }
 
         // ---------------------------------------------------------
-        // 10. MICROPHONE START & BANDPASS PIPELINE
+        // 12. AUTO-START MICROPHONE & BANDPASS PIPELINE (70–1100 Hz)
         // ---------------------------------------------------------
         let isStartingMic = false;
 
@@ -1568,10 +2277,10 @@
             }
 
             state.micActive = true;
-            state.freqHistory = [];
+            state.recentReadings = [];
             setReadoutUI(false);
           } catch (_) {
-            // Reativa silenciosamente na primeira interação se necessário
+            // Tenta silenciosamente de novo no primeiro toque
           } finally {
             isStartingMic = false;
           }
@@ -1595,21 +2304,9 @@
         window.addEventListener("keydown", handleFirstUserInteraction, true);
 
         // ---------------------------------------------------------
-        // 11. REAL-TIME DSP & ANTI-JITTER NEEDLE ANIMATION LOOP
+        // 13. REAL-TIME DSP LOOP + 0.80 / 0.20 SMOOTH DAMPING
         // ---------------------------------------------------------
-        let prevFrameTs = performance.now();
-
-        function medianOf3(arr) {
-          if (arr.length === 1) return arr[0];
-          if (arr.length === 2) return (arr[0] + arr[1]) * 0.5;
-          const sorted = arr.slice().sort((a, b) => a - b);
-          return sorted[Math.floor(sorted.length / 2)];
-        }
-
         function tick(now) {
-          const dt = Math.min(0.05, Math.max(0.001, (now - prevFrameTs) / 1000));
-          prevFrameTs = now;
-
           const preset = SENSITIVITY_PRESETS[state.sensitivity];
 
           if (state.micActive && analyser && timeData) {
@@ -1631,59 +2328,92 @@
             );
 
             if (rawFreq !== null) {
-              if (
-                state.freqHistory.length > 0 &&
-                Math.abs(12 * Math.log2(rawFreq / state.freqHistory[state.freqHistory.length - 1])) > 1.5
-              ) {
-                state.freqHistory = [rawFreq];
-              } else {
-                state.freqHistory.push(rawFreq);
-                if (state.freqHistory.length > 3) {
-                  state.freqHistory.shift();
+              state.lastRawTime = now;
+              const match = matchPitchToTarget(rawFreq);
+              state.recentReadings.push({
+                freq: rawFreq,
+                cents: match.cents,
+                noteName: match.noteName,
+                octave: match.octave,
+                stringNum: match.stringNum
+              });
+              if (state.recentReadings.length > 5) {
+                state.recentReadings.shift();
+              }
+
+              const consensus = checkFiveFrameConsensus(state.recentReadings);
+
+              if (consensus) {
+                const noteChanged =
+                  !state.hasSignal ||
+                  state.lastNoteName !== consensus.noteName ||
+                  state.lastOctave !== consensus.octave;
+
+                if (noteChanged) {
+                  state.lastFreq = consensus.freq;
+                  state.lastCents = consensus.cents;
+                  state.inTuneStringNum = null;
+                  state.inTuneSince = 0;
+                } else {
+                  state.lastFreq = state.lastFreq * 0.8 + consensus.freq * 0.2;
+                  state.lastCents = state.lastCents * 0.8 + consensus.cents * 0.2;
                 }
+
+                state.lastNoteName = consensus.noteName;
+                state.lastOctave = consensus.octave;
+                state.detectedStringNum = consensus.stringNum;
+                state.targetCents = Math.max(-47, Math.min(47, state.lastCents));
+                state.hasSignal = true;
+                state.lastValidTime = now;
+
+                if (
+                  consensus.stringNum !== null &&
+                  Math.abs(state.lastCents) <= IN_TUNE_LOCK_CENTS
+                ) {
+                  if (state.inTuneStringNum !== consensus.stringNum) {
+                    state.inTuneStringNum = consensus.stringNum;
+                    state.inTuneSince = now;
+                  } else if (
+                    now - state.inTuneSince >= IN_TUNE_LOCK_MS &&
+                    !state.tunedStrings.has(consensus.stringNum)
+                  ) {
+                    state.tunedStrings.add(consensus.stringNum);
+                    playInTuneBeep();
+                  }
+                } else {
+                  state.inTuneStringNum = null;
+                  state.inTuneSince = 0;
+                }
+
+                setReadoutUI(
+                  true,
+                  state.lastNoteName,
+                  state.lastOctave,
+                  state.lastCents,
+                  state.lastFreq
+                );
+                updateNeckHighlightClasses();
               }
-
-              const stableFreq = medianOf3(state.freqHistory);
-              const match = matchPitchToTarget(stableFreq);
-
-              if (!state.hasSignal || state.lastNoteName !== match.noteName || state.lastOctave !== match.octave) {
-                state.lastFreq = stableFreq;
-                state.lastCents = match.cents;
-              } else {
-                state.lastFreq = state.lastFreq * 0.68 + stableFreq * 0.32;
-                state.lastCents = state.lastCents * 0.68 + match.cents * 0.32;
+            } else {
+              if (state.recentReadings.length > 0 && now - state.lastRawTime > 250) {
+                state.recentReadings = [];
               }
-
-              state.lastNoteName = match.noteName;
-              state.lastOctave = match.octave;
-              state.detectedStringNum = match.stringNum;
-              state.targetCents = Math.max(-52, Math.min(52, state.lastCents));
-              state.hasSignal = true;
-              state.lastValidTime = now;
-
-              setReadoutUI(
-                true,
-                state.lastNoteName,
-                state.lastOctave,
-                state.lastCents,
-                state.lastFreq
-              );
-              updateNeckHighlightClasses();
-            } else if (state.hasSignal && now - state.lastValidTime > preset.holdMs) {
-              state.hasSignal = false;
-              state.targetCents = 0;
-              state.detectedStringNum = null;
-              state.freqHistory = [];
-              setReadoutUI(false);
-              updateNeckHighlightClasses();
+              if (state.hasSignal && now - state.lastValidTime > preset.holdMs) {
+                state.hasSignal = false;
+                state.targetCents = 0;
+                state.detectedStringNum = null;
+                state.recentReadings = [];
+                state.inTuneStringNum = null;
+                state.inTuneSince = 0;
+                setReadoutUI(false);
+                updateNeckHighlightClasses();
+              }
             }
           }
 
-          const dampSpeed = state.hasSignal ? 12.5 : 6.0;
-          const alpha = 1 - Math.exp(-dampSpeed * dt);
-          state.displayCents += (state.targetCents - state.displayCents) * alpha;
-
-          const clampedCents = Math.max(-52, Math.min(52, state.displayCents));
+          // Smooth VU needle damping (0.80 / 0.20)
+          state.displayCents = state.displayCents * 0.8 + state.targetCents * 0.2;
+          const clampedCents = Math.max(-47, Math.min(47, state.displayCents));
           const needleAngle = centsToAngle(clampedCents);
           vuNeedleGroup.setAttribute(
             "transform",
@@ -1693,10 +2423,14 @@
           requestAnimationFrame(tick);
         }
 
-        // Initialize UI & Auto-start audio + Wake Lock
+        // ---------------------------------------------------------
+        // 14. INITIALIZE & AUTO-START
+        // ---------------------------------------------------------
         function bootApp() {
           buildVuGauge();
-          updateA4(440);
+          buildHiResBar();
+          syncSettingsUI();
+          renderNeck();
           setReadoutUI(false);
           requestScreenWakeLock();
           startTuner();
